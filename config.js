@@ -13,4 +13,8 @@ window.CONFIG = {
 
   // Binnen hoeveel meter van Q-Food mag automatisch ingeklokt worden.
   ZONE_METER: 150,
+
+  // Chauffeurs melden aan met hun voornaam; de app plakt dit er intern achter.
+  // Heb je later echte e-mailadressen, dan vervang je dit door "" en typen ze hun adres.
+  DOMEIN: "@fsb.local",
 };

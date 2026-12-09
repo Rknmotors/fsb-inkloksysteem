@@ -49,10 +49,12 @@ function melding(tekst, soort = "melding") {
 $("#loginformulier").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fout = $("#login-fout"); toon(fout, false);
+  const naam = $("#login-naam").value.trim().toLowerCase();
   const { error } = await sb.auth.signInWithPassword({
-    email: $("#login-email").value.trim(), password: $("#login-ww").value,
+    email: naam.includes("@") ? naam : naam + (C.DOMEIN || ""),
+    password: $("#login-ww").value,
   });
-  if (error) { fout.textContent = "Aanmelden lukte niet. Kijk e-mail en wachtwoord na."; toon(fout, true); }
+  if (error) { fout.textContent = "Aanmelden lukte niet. Kijk je gebruikersnaam en code na."; toon(fout, true); }
 });
 
 $("#uitloggen").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
@@ -62,29 +64,77 @@ sb.auth.onAuthStateChange((_e, sessie) => { if (sessie?.user) start(sessie.user)
 
 async function start(gebruiker) {
   if (ikben) return;
-  const { data } = await sb.from("profielen").select("id,naam,rol").eq("id", gebruiker.id).single();
-  ikben = data ?? { id: gebruiker.id, naam: gebruiker.email, rol: "chauffeur" };
+  const { data } = await sb.from("profielen").select("id,naam,rol,wachtwoord_gewijzigd").eq("id", gebruiker.id).single();
+  ikben = data ?? { id: gebruiker.id, naam: gebruiker.email, rol: "chauffeur", wachtwoord_gewijzigd: true };
 
   $("#wie").textContent = ikben.naam;
   toon($("#uitloggen"), true);
+  toon($("#wachtwoord-knop"), true);
   toon($("#scherm-login"), false);
-  toon($("#tabs"), true);
   toon($("#tab-beheer"), ikben.rol === "beheerder");
-  naarScherm("vandaag");
 
   $("#klok-datum").textContent = datumTekst(vandaagISO());
-  await laadDagprik();
-  await laadRitVanVandaag();
+
+  if (!ikben.wachtwoord_gewijzigd) { vraagWachtwoord(true); }
+  else {
+    toon($("#tabs"), true);
+    naarScherm("vandaag");
+    await laadDagprik();
+    await laadRitVanVandaag();
+  }
 }
 
 /* ---------------------------------------------------------- navigatie */
 
 function naarScherm(naam) {
-  ["vandaag", "beheer"].forEach((s) => toon($("#scherm-" + s), s === naam));
+  ["vandaag", "beheer", "wachtwoord"].forEach((s) => toon($("#scherm-" + s), s === naam));
   $$("#tabs button").forEach((b) => b.classList.toggle("actief", b.dataset.scherm === naam));
   if (naam === "beheer") laadBeheer();
 }
 $$("#tabs button").forEach((b) => b.addEventListener("click", () => naarScherm(b.dataset.scherm)));
+
+/* ---------------------------------------------------------- wachtwoord kiezen */
+
+let wwVerplicht = false;
+
+function vraagWachtwoord(verplicht) {
+  wwVerplicht = verplicht;
+  $("#ww-titel").textContent = verplicht ? "Kies je eigen wachtwoord" : "Wachtwoord wijzigen";
+  $("#ww-uitleg").textContent = verplicht
+    ? "Je bent aangemeld met je eenmalige code. Kies nu een eigen wachtwoord van minstens acht tekens."
+    : "Kies een nieuw wachtwoord van minstens acht tekens.";
+  $("#ww-1").value = ""; $("#ww-2").value = "";
+  toon($("#ww-fout"), false);
+  toon($("#ww-terug"), !verplicht);
+  toon($("#tabs"), !verplicht);
+  naarScherm("wachtwoord");
+}
+
+$("#wachtwoord-knop").addEventListener("click", () => vraagWachtwoord(false));
+$("#ww-terug").addEventListener("click", () => { toon($("#tabs"), true); naarScherm("vandaag"); });
+
+$("#wwformulier").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fout = $("#ww-fout"); toon(fout, false);
+  const een = $("#ww-1").value, twee = $("#ww-2").value;
+  if (een.length < 8) { fout.textContent = "Het wachtwoord moet minstens acht tekens lang zijn."; toon(fout, true); return; }
+  if (een !== twee)   { fout.textContent = "De twee wachtwoorden zijn niet hetzelfde."; toon(fout, true); return; }
+
+  const knop = $("#wwformulier button[type=submit]");
+  knop.disabled = true; knop.textContent = "Bewaren…";
+  const { error } = await sb.auth.updateUser({ password: een });
+  knop.disabled = false; knop.textContent = "Bewaren";
+  if (error) {
+    fout.textContent = "Het wachtwoord kon niet gewijzigd worden. Probeer een ander wachtwoord.";
+    toon(fout, true); return;
+  }
+  await sb.from("profielen").update({ wachtwoord_gewijzigd: true }).eq("id", ikben.id);
+  ikben.wachtwoord_gewijzigd = true;
+
+  toon($("#tabs"), true);
+  naarScherm("vandaag");
+  if (wwVerplicht) { await laadDagprik(); await laadRitVanVandaag(); }
+});
 
 /* ---------------------------------------------------------- prikklok */
 

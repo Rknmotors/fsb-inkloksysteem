@@ -29,25 +29,23 @@ uren, de beheerder ziet alles.
 
 ## Stap 2 — De gebruikers aanmaken
 
-Ga naar **Authentication → Users → Add user** en maak per persoon een account met e-mail en
-wachtwoord. Zet bij **User metadata** telkens de naam en de rol:
+De aanmeldgegevens staan in een apart bestand: **FSB-aanmeldgegevens.md**. Dat hoort
+bewust niet in GitHub thuis, want die codes zijn wachtwoorden.
 
-| Persoon | User metadata |
-|---|---|
-| Faisel | `{ "naam": "Faisel", "rol": "chauffeur" }` |
-| Sehmi  | `{ "naam": "Sehmi",  "rol": "chauffeur" }` |
-| Amine  | `{ "naam": "Amine",  "rol": "chauffeur" }` |
-| Omar   | `{ "naam": "Omar",   "rol": "chauffeur" }` |
-| Marwan | `{ "naam": "Marwan", "rol": "chauffeur" }` |
-| Abdul  | `{ "naam": "Abdul",  "rol": "chauffeur" }` |
-| Bilel  | `{ "naam": "Bilel",  "rol": "chauffeur" }` |
-| jijzelf | `{ "naam": "Hendrine", "rol": "beheerder" }` |
+Iedereen meldt zich aan met zijn **voornaam** als gebruikersnaam, niet met een
+e-mailadres. Niemand heeft dus een mailbox nodig. De app plakt er intern `@fsb.local`
+achter; dat adres bestaat niet en dient enkel als sleutel in de database.
+
+Ga naar **Authentication → Users → Add user**, zet **Auto Confirm User** aan, en maak per
+persoon een account met het e-mailadres, het wachtwoord en de User metadata uit dat
+bestand.
+
+Bij zijn eerste aanmelding komt de chauffeur meteen op een scherm waar hij verplicht zijn
+eigen wachtwoord kiest, van minstens acht tekens. Zijn eenmalige code werkt daarna niet
+meer. Later kan hij het altijd opnieuw wijzigen via **Wachtwoord** bovenaan in de app.
 
 Enkel een account met rol `beheerder` ziet het tabblad **Beheer** met de uren van iedereen.
-Zet **Confirm email** aan bij het aanmaken, dan hoeft niemand een bevestigingsmail te openen.
-
-De naam die je hier invult, is de naam die in jouw urenoverzicht verschijnt. Wil je iemand
-later toevoegen of de rol wijzigen, dan doe je dat op dezelfde plek — aan de app zelf
+Wil je iemand toevoegen of weghalen, dan doe je dat op dezelfde plek — aan de app zelf
 verandert er niets.
 
 ## Stap 3 — De routeberekening installeren
@@ -82,8 +80,8 @@ komt vanzelf goed.
 
 ## Stap 6 — Op de telefoon zetten
 
-Laat iedereen de link openen en via het menu van de browser kiezen voor *Toevoegen aan
-beginscherm*. Dan opent het als een app, zonder adresbalk.
+Laat iedereen de link openen, zich aanmelden met zijn voornaam en zijn code, en daarna
+via het menu van de browser kiezen voor *Toevoegen aan beginscherm*. Dan opent het als een app, zonder adresbalk.
 
 De eerste keer dat iemand op **Inklokken** tikt, vraagt de telefoon toestemming voor de
 locatie. Die moet op *Toestaan* staan, anders lukt enkel handmatig inklokken.

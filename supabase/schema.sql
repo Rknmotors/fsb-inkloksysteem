@@ -11,6 +11,7 @@ create table if not exists profielen (
   id            uuid primary key references auth.users(id) on delete cascade,
   naam          text not null,
   rol           text not null default 'chauffeur' check (rol in ('chauffeur','beheerder')),
+  wachtwoord_gewijzigd boolean not null default false,
   aangemaakt_op timestamptz not null default now()
 );
 
@@ -100,7 +101,8 @@ alter table prikken   enable row level security;
 drop policy if exists profiel_lezen    on profielen;
 drop policy if exists profiel_wijzigen on profielen;
 create policy profiel_lezen    on profielen for select using (id = auth.uid() or public.is_beheerder());
-create policy profiel_wijzigen on profielen for update using (public.is_beheerder());
+-- Iedereen mag zijn eigen profiel bijwerken (de vlag hieronder), de beheerder mag alles.
+create policy profiel_wijzigen on profielen for update using (id = auth.uid() or public.is_beheerder());
 
 drop policy if exists rit_lezen on ritten;
 drop policy if exists rit_schrijven on ritten;

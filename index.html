@@ -15,6 +15,7 @@
   <div class="merk"><span class="punt"></span> FSB</div>
   <div class="balk-rechts">
     <span id="wie" class="wie"></span>
+    <button id="wachtwoord-knop" class="tekstknop verborgen">Wachtwoord</button>
     <button id="uitloggen" class="tekstknop verborgen">Uitloggen</button>
   </div>
 </header>
@@ -25,14 +26,33 @@
   <section id="scherm-login" class="scherm">
     <form class="kaart" id="loginformulier">
       <h1>Aanmelden</h1>
-      <label>E-mail
-        <input type="email" id="login-email" autocomplete="username" required>
+      <label>Gebruikersnaam
+        <input type="text" id="login-naam" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="je voornaam" required>
       </label>
-      <label>Wachtwoord
+      <label>Code of wachtwoord
         <input type="password" id="login-ww" autocomplete="current-password" required>
       </label>
       <button class="knop groot" type="submit">Aanmelden</button>
       <p class="fout verborgen" id="login-fout"></p>
+    </form>
+  </section>
+
+  <!-- ============ Wachtwoord kiezen ============ -->
+  <section id="scherm-wachtwoord" class="scherm verborgen">
+    <form class="kaart" id="wwformulier">
+      <h1 id="ww-titel">Kies je eigen wachtwoord</h1>
+      <p class="klein" id="ww-uitleg">Je bent aangemeld met je eenmalige code. Kies nu een eigen wachtwoord van minstens acht tekens.</p>
+      <label>Nieuw wachtwoord
+        <input type="password" id="ww-1" autocomplete="new-password" required>
+      </label>
+      <label>Herhaal
+        <input type="password" id="ww-2" autocomplete="new-password" required>
+      </label>
+      <div class="knoppen">
+        <button class="knop groot" type="submit">Bewaren</button>
+        <button class="knop stil verborgen" type="button" id="ww-terug">Annuleren</button>
+      </div>
+      <p class="fout verborgen" id="ww-fout"></p>
     </form>
   </section>
 
