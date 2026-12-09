@@ -1,0 +1,122 @@
+:root{
+  --zwart:#0e1621; --paneel:#16212e; --rand:#26364a; --tekst:#f4f7fb; --grijs:#93a4b8;
+  --blauw:#2f7fe0; --blauw-donker:#2367bb; --blauw-licht:#6fb0ff;
+  --groen:#2fb160; --oranje:#e58a16; --rood:#e04b4b;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--zwart); color:var(--tekst); min-height:100dvh;
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+.verborgen{display:none !important}
+
+/* kop */
+.balk{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+  border-bottom:1px solid var(--rand);position:sticky;top:0;background:var(--zwart);z-index:5;
+}
+.merk{display:flex;align-items:center;gap:9px;font-weight:650;letter-spacing:.2px}
+.punt{width:11px;height:11px;border-radius:50%;background:var(--blauw);flex:0 0 auto}
+.balk-rechts{display:flex;align-items:center;gap:12px}
+.wie{color:var(--grijs);font-size:14px}
+.tekstknop{background:none;border:0;color:var(--grijs);font-size:14px;padding:6px;cursor:pointer}
+.tekstknop:hover{color:var(--tekst)}
+
+main{padding:16px;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.scherm{display:flex;flex-direction:column;gap:16px}
+
+/* kaarten */
+.kaart{background:var(--paneel);border:1px solid var(--rand);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:14px}
+.kaartkop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:20px;margin:0}
+h2{font-size:17px;margin:0}
+.klein{color:var(--grijs);font-size:13.5px;margin:0}
+em{color:var(--grijs);font-style:normal}
+
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--grijs)}
+input[type=email],input[type=password],input[type=text],input[type=time],input[type=month],textarea{
+  background:#101a26;border:1px solid var(--rand);border-radius:10px;color:var(--tekst);
+  padding:12px;font:inherit;width:100%;
+}
+input:focus,textarea:focus{outline:2px solid var(--blauw-donker);outline-offset:1px}
+textarea{resize:vertical}
+
+/* knoppen */
+.knoppen{display:flex;flex-wrap:wrap;gap:10px}
+.knop{
+  background:var(--blauw);color:#ffffff;border:0;border-radius:11px;
+  padding:13px 18px;font:inherit;font-weight:650;cursor:pointer;min-height:48px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.knop:hover{background:var(--blauw-donker)}
+.knop:disabled{opacity:.5;cursor:default}
+.knop.groot{flex:1 1 180px}
+.knop.stil{background:transparent;color:var(--tekst);border:1px solid var(--rand)}
+.knop.stil:hover{background:#1e2c3d}
+.klein-knop{align-self:flex-start;padding:9px 13px;min-height:0;font-size:14px}
+
+/* uren */
+.urenrij{display:flex;gap:12px}
+.uur{flex:1;background:#101a26;border:1px solid var(--rand);border-radius:11px;padding:13px;display:flex;flex-direction:column;gap:2px}
+.uur .label{color:var(--grijs);font-size:13px}
+.uur strong{font-size:27px;font-variant-numeric:tabular-nums;line-height:1.1}
+.groen{color:var(--groen)} .oranje{color:var(--oranje)} .rood{color:var(--rood)}
+
+.melding{background:#13263c;border:1px solid #27486e;color:#bcd8f7;border-radius:10px;padding:11px 13px;margin:0;font-size:14px}
+.fout{background:#2a1717;border:1px solid #5a2626;color:#f3bdbd;border-radius:10px;padding:11px 13px;margin:0;font-size:14px}
+
+/* voortgang */
+.voortgang{background:#101a26;border:1px solid var(--rand);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--grijs)}
+.voortgang>div{height:5px;border-radius:3px;background:#243244;overflow:hidden;position:relative}
+.voortgang>div::after{content:"";position:absolute;top:0;bottom:0;left:0;right:calc(100% - var(--p,0%));background:var(--blauw);transition:right .25s}
+
+/* na te kijken lijst */
+.regel{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rand)}
+.regel:last-of-type{border-bottom:0}
+.regel .velden{flex:1;display:flex;flex-direction:column;gap:7px}
+.regel .weg{background:none;border:1px solid var(--rand);color:var(--grijs);border-radius:9px;width:40px;height:40px;flex:0 0 auto;cursor:pointer;font-size:18px}
+.regel .weg:hover{color:var(--rood);border-color:var(--rood)}
+
+/* route */
+.totalen{display:flex;gap:10px}
+.totalen>div{flex:1;background:#101a26;border:1px solid var(--rand);border-radius:11px;padding:12px;text-align:center;display:flex;flex-direction:column}
+.totalen strong{font-size:22px;font-variant-numeric:tabular-nums}
+.totalen span{color:var(--grijs);font-size:12.5px}
+ol#route{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ol#route li{background:#101a26;border:1px solid var(--rand);border-radius:12px;padding:13px;display:flex;gap:12px;align-items:center}
+ol#route li.eind{border-style:dashed}
+.nummer{width:30px;height:30px;flex:0 0 auto;border-radius:50%;background:var(--blauw);color:#ffffff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.nummer.vlag{background:#243244;color:var(--grijs)}
+.stopinfo{flex:1;min-width:0}
+.stopinfo b{display:block;font-size:15px;overflow-wrap:anywhere}
+.stopinfo span{color:var(--grijs);font-size:13px;overflow-wrap:anywhere}
+.rijknop{background:var(--blauw);color:#ffffff;text-decoration:none;border-radius:10px;padding:11px 14px;font-weight:650;font-size:14px;flex:0 0 auto}
+.rijknop:hover{background:var(--blauw-donker)}
+
+/* beheer */
+.legende{display:flex;gap:16px;flex-wrap:wrap;color:var(--grijs);font-size:13.5px}
+.legende span{display:flex;align-items:center;gap:6px}
+.bol{width:9px;height:9px;border-radius:50%;display:inline-block}
+.bol.groen{background:var(--groen)}.bol.oranje{background:var(--oranje)}.bol.rood{background:var(--rood)}
+.tabelomhulsel{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rand);white-space:nowrap}
+th{color:var(--grijs);font-weight:500;font-size:13px}
+td.tijd{font-variant-numeric:tabular-nums;font-weight:600}
+tr.dagkop td{background:#111c28;color:var(--grijs);font-size:13px}
+
+/* tabs */
+.tabs{
+  position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:#101a26;border-top:1px solid var(--rand);
+}
+.tabs button{flex:1;background:none;border:0;color:var(--grijs);font:inherit;font-weight:600;padding:12px;border-radius:10px;cursor:pointer}
+.tabs button.actief{background:#1e2c3d;color:var(--blauw-licht)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

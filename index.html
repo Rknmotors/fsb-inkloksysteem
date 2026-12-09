@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1621">
+<title>FSB Inkloksysteem</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="balk">
+  <div class="merk"><span class="punt"></span> FSB</div>
+  <div class="balk-rechts">
+    <span id="wie" class="wie"></span>
+    <button id="uitloggen" class="tekstknop verborgen">Uitloggen</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ Aanmelden ============ -->
+  <section id="scherm-login" class="scherm">
+    <form class="kaart" id="loginformulier">
+      <h1>Aanmelden</h1>
+      <label>E-mail
+        <input type="email" id="login-email" autocomplete="username" required>
+      </label>
+      <label>Wachtwoord
+        <input type="password" id="login-ww" autocomplete="current-password" required>
+      </label>
+      <button class="knop groot" type="submit">Aanmelden</button>
+      <p class="fout verborgen" id="login-fout"></p>
+    </form>
+  </section>
+
+  <!-- ============ Vandaag ============ -->
+  <section id="scherm-vandaag" class="scherm verborgen">
+
+    <div class="kaart" id="klokkaart">
+      <div class="kaartkop">
+        <h2>Vandaag</h2>
+        <span id="klok-datum" class="klein"></span>
+      </div>
+
+      <div class="urenrij">
+        <div class="uur">
+          <span class="label">Start</span>
+          <strong id="uur-start" class="rood">—</strong>
+          <span id="bron-start" class="klein"></span>
+        </div>
+        <div class="uur">
+          <span class="label">Einde</span>
+          <strong id="uur-eind" class="rood">—</strong>
+          <span id="bron-eind" class="klein"></span>
+        </div>
+      </div>
+
+      <div id="klok-acties" class="knoppen"></div>
+      <p id="klok-melding" class="melding verborgen"></p>
+    </div>
+
+    <div class="kaart">
+      <div class="kaartkop"><h2>Rit van vandaag</h2></div>
+
+      <div id="stap-foto">
+        <p class="klein">Maak een foto van de klantenlijst, of typ de adressen zelf.</p>
+        <div class="knoppen">
+          <label class="knop groot">
+            Foto kiezen
+            <input type="file" id="foto" accept="image/*" hidden>
+          </label>
+          <button class="knop stil" id="zelf-typen">Zelf typen</button>
+        </div>
+        <div id="ocr-voortgang" class="voortgang verborgen"><div></div><span></span></div>
+      </div>
+
+      <div id="stap-typen" class="verborgen">
+        <label>Eén klant per regel, bijvoorbeeld: <em>Slagerij Peeters, Dorpstraat 12, 9160 Lokeren</em>
+          <textarea id="zelf-tekst" rows="7" placeholder="Naam, straat nummer, postcode gemeente"></textarea>
+        </label>
+        <div class="knoppen">
+          <button class="knop" id="typen-verder">Verder</button>
+          <button class="knop stil" id="typen-terug">Terug</button>
+        </div>
+      </div>
+
+      <div id="stap-nakijken" class="verborgen">
+        <p class="klein">Kijk de adressen na en vul aan waar nodig.</p>
+        <div id="lijst"></div>
+        <button class="knop stil klein-knop" id="regel-bij">+ Klant toevoegen</button>
+        <div class="knoppen">
+          <button class="knop groot" id="bereken">Route berekenen</button>
+          <button class="knop stil" id="nakijken-terug">Opnieuw</button>
+        </div>
+        <p id="bereken-fout" class="fout verborgen"></p>
+      </div>
+
+      <div id="stap-route" class="verborgen">
+        <div class="totalen">
+          <div><strong id="tot-stops">0</strong><span>klanten</span></div>
+          <div><strong id="tot-km">0</strong><span>km</span></div>
+          <div><strong id="tot-tijd">0</strong><span>rijtijd</span></div>
+        </div>
+        <ol id="route"></ol>
+        <p class="klein" id="route-noot"></p>
+        <button class="knop stil" id="nieuwe-rit">Nieuwe rit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Beheer ============ -->
+  <section id="scherm-beheer" class="scherm verborgen">
+    <div class="kaart">
+      <div class="kaartkop">
+        <h2>Uren</h2>
+        <input type="month" id="maand">
+      </div>
+      <div class="legende">
+        <span><i class="bol groen"></i> automatisch</span>
+        <span><i class="bol oranje"></i> handmatig</span>
+        <span><i class="bol rood"></i> ontbreekt</span>
+      </div>
+      <p id="openstaand" class="melding verborgen"></p>
+      <div class="tabelomhulsel"><table id="urentabel"><tbody></tbody></table></div>
+      <button class="knop stil" id="export">Maandoverzicht downloaden</button>
+    </div>
+  </section>
+
+</main>
+
+<nav id="tabs" class="tabs verborgen">
+  <button data-scherm="vandaag" class="actief">Vandaag</button>
+  <button data-scherm="beheer" id="tab-beheer" class="verborgen">Beheer</button>
+</nav>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
